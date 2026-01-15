@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# User Management App – Next.js
 
-## Getting Started
+A user management application built with Next.js that displays a list of users with real-time search and filtering.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Overview
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The application fetches user data from an API and allows instant searching within the list without page reloads.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Implementation
 
-## Learn More
+- **Server Components**  
+  User data is fetched directly on the server (`page.tsx`), allowing the page to load with data already available.
 
-To learn more about Next.js, take a look at the following resources:
+- **Client Components**  
+  The `UserList` component listens to user input and updates the displayed list in real time using `useState`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Components & Types**  
+  The codebase is split into small, reusable components (such as `UserCard`) and uses TypeScript to define clear data types and prevent runtime errors.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Loading & Error Handling**  
+  Built-in Next.js files (`loading.tsx` and `error.tsx`) are used to display clear loading and error states to the user.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Considerations & Decisions
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Filtering the list**  
+
+The consideration was whether to use two state variables (the search text and the users list) without causing double renders.
+Using useEffect for filtering results in two renders on every search change: one for updating the input value and another for updating the filtered list.
+
+In the chosen solution, filtering is performed directly during render based on the existing state, without useEffect.
+As a result, each search change triggers only a single render, making the solution more efficient, simpler, and more correct.
+
+---
+
+**Improvement**
+
+The Server Component is responsible only for fetching data from the API and handling data logic, while the Client Component manages UI logic such as search and rendering.
+This separation results in cleaner, more readable code that is easier to maintain and extend.
+
+---
+
+## Tech Stack
+- Next.js
+- React
+- TypeScript
+
+---
+
+## App URL
+http://localhost:3000/users

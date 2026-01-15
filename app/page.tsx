@@ -1,3 +1,18 @@
+
+// app/page.tsx
+// import UserList from './components/UserList';
+
+// export default async function Home() {
+//   const res = await fetch("https://jsonplaceholder.typicode.com/users");
+//   const users = await res.json();
+
+//   return (
+//     <main style={{ padding: '20px' }}>
+//       <h1>Manage Users </h1>
+//       <UserList initialUsers={users} />
+//     </main>
+//   );
+// }
 import Image from "next/image";
 
 export default function Home() {
